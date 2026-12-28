@@ -517,22 +517,57 @@ blockquote footer { color: var(--muted); font-size: 0.9rem; }
 
 @media (max-width: 860px) {
   .topbar .wrap { display: none; }
+  /* Un backdrop-filter ici limiterait le menu plein écran à la hauteur de l'en-tête. */
+  .page-home .header { background: var(--paper); backdrop-filter: none; }
   .nav-toggle { display: inline-flex; align-items: center; }
   .header-actions .btn-dark { display: none; }
   .nav {
     position: fixed;
     inset: var(--header) 0 0 0;
     z-index: 50;
-    display: none;
+    display: flex;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.35s;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     margin: 0;
     padding: 18px 22px 110px;
+    overflow-y: auto;
     background: var(--paper);
   }
-  .nav.is-open { display: flex; }
-  .nav a { font-size: 1.45rem; font-family: var(--display); padding: 8px 0; }
+  .nav.is-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .nav a {
+    font-size: 1.45rem;
+    font-family: var(--display);
+    padding: 8px 0;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .nav.is-open a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav.is-open a:nth-child(1) { transition-delay: 0.1s; }
+  .nav.is-open a:nth-child(2) { transition-delay: 0.16s; }
+  .nav.is-open a:nth-child(3) { transition-delay: 0.22s; }
+  .nav.is-open a:nth-child(4) { transition-delay: 0.28s; }
+  .nav.is-open a:nth-child(5) { transition-delay: 0.34s; }
+  .nav-toggle > span:first-child { transition: background-color 0.2s ease; }
+  .nav-toggle > span:first-child::before,
+  .nav-toggle > span:first-child::after {
+    transition: top 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-toggle[aria-expanded="true"] > span:first-child { background: transparent; }
+  .nav-toggle[aria-expanded="true"] > span:first-child::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] > span:first-child::after { top: 0; transform: rotate(-45deg); }
   .logo img { height: 50px; width: auto; max-width: 178px; }
 }
 
@@ -559,4 +594,7 @@ blockquote footer { color: var(--muted); font-size: 0.9rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .nav, .nav a, .nav-toggle > span, .nav-toggle > span::before, .nav-toggle > span::after {
+    transition: none !important;
+  }
 }
