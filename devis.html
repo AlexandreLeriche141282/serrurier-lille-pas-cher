@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devis travaux serrurerie à Lille</title>
+  <meta name="description" content="Devis pour un changement de serrure, une mise en sécurité ou un blindage à Lille. En urgence, appelez le 06 05 00 00 65 sans formulaire.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="topbar"><div class="wrap"><span>Ouvert 24h/24 et 7j/7</span><span>SIRET 432 867 489 00051</span></div></div>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="images/logo_serrurier_lille_pascher.svg" alt="Serrurier Lille Pas Cher"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span></span><span class="sr">Menu</span></button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="services.html">Services</a>
+        <a href="zones.html">Secteurs</a>
+        <a href="devis.html" aria-current="page">Devis</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-dark" href="tel:+33605000065">06 05 00 00 65</a>
+        <a class="btn btn-green" href="devis.html">Devis travaux</a>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="kicker">Travaux</p>
+        <h1>Un devis court. L’urgence, elle, se règle au téléphone.</h1>
+        <p>Si vous êtes dehors, appelez. Ce formulaire sert aux travaux qui peuvent attendre : serrure, cylindre, sécurisation, blindage.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="wrap two-col">
+        <article class="panel">
+          <p class="kicker">Urgence</p>
+          <p class="phone-xl">06 05 00 00 65</p>
+          <p>Dites si la porte est claquée ou fermée à clé, la commune et l’étage. Le prix et l’heure sont annoncés avant le départ.</p>
+          <p><a class="btn btn-green" href="tel:+33605000065">Appeler pour une urgence</a></p>
+        </article>
+        <form class="panel form" id="devis-form">
+          <label class="full">Prestation
+            <select name="prestation" required>
+              <option value="">Choisir</option>
+              <option>Changement de cylindre</option>
+              <option>Changement de serrure</option>
+              <option>Mise en sécurité après effraction</option>
+              <option>Blindage de porte</option>
+              <option>Autres travaux</option>
+            </select>
+          </label>
+          <label>Code postal
+            <input name="cp" inputmode="numeric" pattern="[0-9]{5}" required placeholder="59800">
+          </label>
+          <label>Téléphone
+            <input name="telephone" type="tel" required autocomplete="tel" placeholder="06 …">
+          </label>
+          <label class="full">Créneau souhaité
+            <select name="creneau" required>
+              <option value="">Choisir</option>
+              <option>Dès que possible, ce n’est pas une urgence de palier</option>
+              <option>Aujourd’hui</option>
+              <option>Demain</option>
+              <option>Cette semaine</option>
+              <option>À planifier</option>
+            </select>
+          </label>
+          <label class="full">Précision
+            <textarea name="message" placeholder="Marque visible, nombre de points, porte blindée ou non."></textarea>
+          </label>
+          <label class="full">Photo de la serrure
+            <input name="photo" type="file" accept="image/*">
+          </label>
+          <div class="actions">
+            <button class="btn btn-green" type="submit">Préparer l’e-mail</button>
+            <span class="note" style="margin:0">Joignez la photo dans le mail qui s’ouvre.</span>
+          </div>
+          <p class="form-status full" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap legal"><p><a href="index.html">Accueil</a> · <a href="mentions-legales.html">Mentions légales</a> · 242 rue Nationale, 59800 Lille</p></div>
+  </footer>
+  <div class="dock">
+    <a class="btn btn-green" href="tel:+33605000065">Appeler pour une urgence</a>
+    <a class="btn btn-line" href="#devis-form">Devis pour un projet</a>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
