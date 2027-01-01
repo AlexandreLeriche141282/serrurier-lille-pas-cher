@@ -54,6 +54,59 @@ document.querySelectorAll(".faq-item button").forEach((button) => {
 
 let lastReviewSummary = "";
 const reviewApp = document.querySelector(".elfsight-app-3a38633d-da03-4d12-aa4c-aab6cb495fb6");
+const heroReviewApp = document.querySelector(".hero-reviews .elfsight-app-3a38633d-da03-4d12-aa4c-aab6cb495fb6");
+
+const HERO_BADGE_STYLE_ID = "hero-review-badge-size";
+const HERO_BADGE_CSS = `
+  .es-compact-badge-container {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+  }
+  .es-compact-badge-container .es-icon-container,
+  .es-compact-badge-container .es-icon-svg,
+  .es-compact-badge-container svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .es-compact-badge-container .es-badge-rating-container,
+  .es-compact-badge-container .es-badge-sources-container {
+    font-size: 14px !important;
+  }
+`;
+
+function collectShadowRoots(root, roots) {
+  if (!root) return;
+  if (root.shadowRoot) {
+    roots.push(root.shadowRoot);
+    collectShadowRoots(root.shadowRoot, roots);
+  }
+  const nodes = root.querySelectorAll ? root.querySelectorAll("*") : [];
+  nodes.forEach((node) => {
+    if (node.shadowRoot) {
+      roots.push(node.shadowRoot);
+      collectShadowRoots(node.shadowRoot, roots);
+    }
+  });
+}
+
+function shrinkHeroReviewBadge() {
+  if (!heroReviewApp) return false;
+  const roots = [];
+  collectShadowRoots(heroReviewApp, roots);
+  let styled = false;
+  roots.forEach((shadow) => {
+    if (!shadow.querySelector(".es-compact-badge-container")) return;
+    if (!shadow.getElementById(HERO_BADGE_STYLE_ID)) {
+      const style = document.createElement("style");
+      style.id = HERO_BADGE_STYLE_ID;
+      style.textContent = HERO_BADGE_CSS;
+      shadow.appendChild(style);
+    }
+    styled = true;
+  });
+  return styled;
+}
 
 function collectReviewText(root, chunks) {
   if (!root) return;
@@ -101,12 +154,15 @@ function syncHeroRating() {
 if (reviewApp) {
   const watchReviews = new MutationObserver(() => {
     syncHeroRating();
+    shrinkHeroReviewBadge();
   });
   watchReviews.observe(reviewApp, { childList: true, subtree: true });
   let attempts = 0;
   const pollReviews = window.setInterval(() => {
     attempts += 1;
-    if (syncHeroRating() || attempts > 40) window.clearInterval(pollReviews);
+    const ratingReady = syncHeroRating();
+    const badgeReady = shrinkHeroReviewBadge();
+    if ((ratingReady && badgeReady) || attempts > 40) window.clearInterval(pollReviews);
   }, 400);
 }
 
